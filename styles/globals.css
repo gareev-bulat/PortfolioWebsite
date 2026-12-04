@@ -98,13 +98,117 @@ html { scroll-behavior: smooth; }
 section[id] { scroll-margin-top: 72px; }
 
 @layer components {
-  .label { @apply font-mono uppercase tracking-wide text-xs; line-height: 1.4; }
-  .h-sec { @apply font-display font-bold tracking-tighter text-4xl sm:text-5xl lg:text-7xl; line-height: 1; letter-spacing: -0.04em; }
-  .btn { @apply inline-flex items-center min-h-[52px] px-6 border-2 border-paper font-mono uppercase tracking-wide text-sm transition-transform hover:-translate-x-[3px] hover:-translate-y-[3px]; }
-  .btn-solid { @apply bg-lime border-lime text-ink font-medium; }
-  .tag { @apply inline-block border-[1.5px] border-current px-3 py-1 font-mono uppercase text-xs tracking-wide; }
+  .label { @apply font-mono tracking-normal text-xs; line-height: 1.4; }
+  .h-sec { @apply font-display font-medium tracking-tighter text-4xl sm:text-5xl lg:text-7xl; line-height: 1; letter-spacing: -0.03em; }
+  .btn { @apply inline-flex items-center min-h-[52px] px-7 border-[1.5px] border-edge rounded-full font-mono tracking-normal text-sm transition hover:-translate-y-0.5; }
+  .btn-solid { @apply bg-accent border-accent text-ink font-medium; }
+  .tag { @apply inline-block border border-edge rounded-full px-3.5 py-1 font-mono text-xs tracking-normal; }
 }
 
 @keyframes slide { to { transform: translateX(-50%); } }
 .marquee-track { display: flex; width: max-content; animation: slide 28s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+/* --- scroll reveal --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* --- project image tilt --- */
+.tilt {
+  position: relative;
+  border-radius: 16px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.tilt:hover { transition-duration: 0.12s; }
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.22), transparent 60%);
+}
+.tilt:hover .tilt-glare { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .tilt { transition: none; }
+  .tilt-glare { display: none; }
+}
+
+/* --- hero load-in --- */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+#top > .label,
+#top > h1,
+#top > div > div:first-child > *,
+#top > div > div:last-child {
+  animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+#top > h1 { animation-delay: 0.08s; }
+#top > div > div:first-child > :nth-child(1) { animation-delay: 0.22s; }
+#top > div > div:first-child > :nth-child(2) { animation-delay: 0.3s; }
+#top > div > div:first-child > :nth-child(3) { animation-delay: 0.4s; }
+#top > div > div:last-child { animation-delay: 0.3s; }
+@media (prefers-reduced-motion: reduce) {
+  #top > .label,
+  #top > h1,
+  #top > div > div:first-child > *,
+  #top > div > div:last-child { animation: none; }
+}
+
+/* --- cursor effects --- */
+.cursor-glow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 560px;
+  height: 560px;
+  margin: -280px 0 0 -280px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  will-change: transform;
+  background: radial-gradient(
+    circle,
+    rgb(var(--accent) / 0.18),
+    rgb(var(--accent) / 0.07) 40%,
+    transparent 70%
+  );
+}
+.cursor-glow.on { opacity: 1; }
+.btn.magnet {
+  transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s ease,
+    background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+/* --- accent colour (changed by the logo easter egg) --- */
+@property --accent {
+  syntax: "<number>+";
+  inherits: true;
+  initial-value: 249 129 40;
+}
+@property --burnt {
+  syntax: "<number>+";
+  inherits: true;
+  initial-value: 168 70 8;
+}
+:root {
+  --accent: 249 129 40;
+  --burnt: 168 70 8;
+  transition: --accent 0.6s ease, --burnt 0.6s ease;
+}
