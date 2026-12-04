@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 type LeetCodeData = {
@@ -12,7 +12,7 @@ type LeetCodeData = {
 };
 
 const Ring = ({ easy, medium, hard, total }: { easy: number; medium: number; hard: number; total: number }) => {
-  const C = 2 * Math.PI * 68; 
+  const C = 2 * Math.PI * 68;
   const solved = easy + medium + hard;
   const seg = (n: number) => (solved === 0 ? 0 : (n / solved) * C);
 
@@ -20,31 +20,79 @@ const Ring = ({ easy, medium, hard, total }: { easy: number; medium: number; har
   const medLen = seg(medium);
   const hardLen = seg(hard);
 
+  // p goes from 0 to 1 the first time the ring is on screen: the arcs draw in
+  // order (easy, medium, hard) and the number counts up with them.
+  const ref = useRef<HTMLDivElement>(null);
+  const [p, setP] = useState(0);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+      setP(1);
+      return;
+    }
+
+    let frame = 0;
+    const play = () => {
+      const t0 = performance.now();
+      const duration = 1400;
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - t0) / duration);
+        setP(1 - Math.pow(1 - t, 3)); // ease-out
+        if (t < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          io.disconnect();
+          play();
+        }
+      },
+      { threshold: 0.4 }
+    );
+    io.observe(el);
+
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  const drawn = C * p;
+  const easyDrawn = Math.min(easyLen, drawn);
+  const medDrawn = Math.min(medLen, Math.max(0, drawn - easyLen));
+  const hardDrawn = Math.min(hardLen, Math.max(0, drawn - easyLen - medLen));
+
   return (
-    <div className="relative w-[160px] h-[160px] shrink-0">
+    <div ref={ref} className="relative w-[160px] h-[160px] shrink-0">
       <svg width="160" height="160" viewBox="0 0 160 160">
         <circle cx="80" cy="80" r="68" fill="none" stroke="rgba(169,179,201,0.2)" strokeWidth="14" />
         <circle
           cx="80" cy="80" r="68" fill="none" stroke="#A9B3C9" strokeWidth="14"
-          strokeDasharray={`${easyLen} ${C - easyLen}`}
+          strokeDasharray={`${easyDrawn} ${C - easyDrawn}`}
           strokeDashoffset={0}
           transform="rotate(-90 80 80)"
         />
         <circle
           cx="80" cy="80" r="68" fill="none" stroke="#F98128" strokeWidth="14"
-          strokeDasharray={`${medLen} ${C - medLen}`}
+          strokeDasharray={`${medDrawn} ${C - medDrawn}`}
           strokeDashoffset={-easyLen}
           transform="rotate(-90 80 80)"
         />
         <circle
           cx="80" cy="80" r="68" fill="none" stroke="#F5F7FA" strokeWidth="14"
-          strokeDasharray={`${hardLen} ${C - hardLen}`}
+          strokeDasharray={`${hardDrawn} ${C - hardDrawn}`}
           strokeDashoffset={-(easyLen + medLen)}
           transform="rotate(-90 80 80)"
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-display text-3xl font-medium text-paper">{total}</span>
+        <span className="font-display text-3xl font-medium text-paper">{Math.round(total * p)}</span>
         <span className="text-xs text-mute">solved</span>
       </div>
     </div>

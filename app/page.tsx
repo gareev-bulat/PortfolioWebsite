@@ -8,6 +8,7 @@ import Skills from "@/components/skills";
 import Reading from "@/components/reading";
 import LeetCode from "@/components/leetcode";
 import Connect from "@/components/connect";
+import ScrollReveal from "@/components/scroll-reveal";
 
 export default function Home() {
   return (
@@ -78,6 +79,7 @@ export default function Home() {
       <Reading />
       <LeetCode />
       <Connect />
+      <ScrollReveal />
     </div>
   );
 }
