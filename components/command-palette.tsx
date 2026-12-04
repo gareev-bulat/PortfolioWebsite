@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 
 type Command = {
   id: string;
-  group: "Go to" | "Links";
+  group: "Go to" | "Links" | "Page";
   label: string;
   hint: string;
   keywords?: string;
@@ -37,6 +37,7 @@ const COMMANDS: Command[] = [
   { id: "reading", group: "Go to", label: "Reading", hint: "What I'm reading", keywords: "books", run: goTo("#reading") },
   { id: "practice", group: "Go to", label: "Practice", hint: "LeetCode", keywords: "leetcode algorithms codeforces", run: goTo("#leetcode") },
   { id: "contact", group: "Go to", label: "Contact", hint: "Send me a message", keywords: "email message hire reach", run: goTo("#contact") },
+  { id: "snow", group: "Page", label: "Toggle snow", hint: "Holiday snow on or off", keywords: "christmas winter animation", run: () => window.dispatchEvent(new Event("toggle-snow")) },
   { id: "cv", group: "Links", label: "Download CV", hint: "PDF", keywords: "resume cv pdf", run: download("/docs/BulatGareevResume26-27.pdf") },
   { id: "github", group: "Links", label: "GitHub", hint: "github.com/gareev-bulat", keywords: "code repos", run: openUrl("https://github.com/gareev-bulat") },
   { id: "linkedin", group: "Links", label: "LinkedIn", hint: "Connect with me", keywords: "network", run: openUrl("https://www.linkedin.com/in/bulat-gareev-295a95338/") },

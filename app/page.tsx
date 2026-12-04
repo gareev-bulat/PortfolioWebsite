@@ -12,6 +12,7 @@ import ScrollReveal from "@/components/scroll-reveal";
 import CursorEffects from "@/components/cursor-effects";
 import ScrollProgress from "@/components/scroll-progress";
 import CommandPalette from "@/components/command-palette";
+import Snow from "@/components/snow";
 
 export default function Home() {
   return (
@@ -86,6 +87,7 @@ export default function Home() {
       <CursorEffects />
       <ScrollProgress />
       <CommandPalette />
+      <Snow />
     </div>
   );
 }
