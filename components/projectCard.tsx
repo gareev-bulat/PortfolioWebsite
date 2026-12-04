@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import TiltImage from "./tilt-image";
 
 const PATHS = {
   ReactNative: "/images/icons/react-native.svg",
@@ -96,25 +97,27 @@ const projectCard = ({ index, name, image, tools, date, description }: CardProps
         </div>
       </div>
 
-      {image ? (
-        <Image
-          src={image}
-          alt={`${name} app icon`}
-          width={140}
-          height={170}
-          className="shrink-0 self-start rounded-2xl border border-line object-cover"
-        />
-      ) : (
-        <div
-          aria-hidden="true"
-          className="flex h-[170px] w-[140px] shrink-0 items-center justify-center self-start rounded-2xl border border-line bg-surface font-display text-4xl font-medium text-accent"
-        >
-          {name
-            .split(" ")
-            .map((w) => w[0])
-            .join("")}
-        </div>
-      )}
+      <TiltImage className="shrink-0 self-start">
+        {image ? (
+          <Image
+            src={image}
+            alt={`${name} app icon`}
+            width={140}
+            height={170}
+            className="rounded-2xl border border-line object-cover"
+          />
+        ) : (
+          <div
+            aria-hidden="true"
+            className="flex h-[170px] w-[140px] items-center justify-center rounded-2xl border border-line bg-surface font-display text-4xl font-medium text-accent"
+          >
+            {name
+              .split(" ")
+              .map((w) => w[0])
+              .join("")}
+          </div>
+        )}
+      </TiltImage>
     </article>
   );
 };

@@ -122,3 +122,49 @@ section[id] { scroll-margin-top: 72px; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* --- project image tilt --- */
+.tilt {
+  position: relative;
+  border-radius: 16px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.tilt:hover { transition-duration: 0.12s; }
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.22), transparent 60%);
+}
+.tilt:hover .tilt-glare { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .tilt { transition: none; }
+  .tilt-glare { display: none; }
+}
+
+/* --- hero load-in --- */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+#top > .label,
+#top > h1,
+#top > div > div:first-child > *,
+#top > div > div:last-child {
+  animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+#top > h1 { animation-delay: 0.08s; }
+#top > div > div:first-child > :nth-child(1) { animation-delay: 0.22s; }
+#top > div > div:first-child > :nth-child(2) { animation-delay: 0.3s; }
+#top > div > div:first-child > :nth-child(3) { animation-delay: 0.4s; }
+#top > div > div:last-child { animation-delay: 0.3s; }
+@media (prefers-reduced-motion: reduce) {
+  #top > .label,
+  #top > h1,
+  #top > div > div:first-child > *,
+  #top > div > div:last-child { animation: none; }
+}
