@@ -5,6 +5,7 @@ import NowStrip from "@/components/nowstrip";
 import WorkExperience from "@/components/workexperience";
 import Portfolio from "@/components/portfolio";
 import Skills from "@/components/skills";
+import Reading from "@/components/reading";
 import LeetCode from "@/components/leetcode";
 import Connect from "@/components/connect";
 
@@ -74,6 +75,7 @@ export default function Home() {
       <WorkExperience />
       <Portfolio />
       <Skills />
+      <Reading />
       <LeetCode />
       <Connect />
     </div>

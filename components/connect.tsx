@@ -61,7 +61,7 @@ const Connect = () => {
       className="mx-3 mt-4 flex flex-wrap gap-14 rounded-[32px] bg-paper px-5 py-20 text-ink sm:mx-7 lg:px-14"
     >
       <div className="min-w-0 flex-[1_1_460px]">
-        <div className="label">05 / Contact</div>
+        <div className="label">06 / Contact</div>
         <h2 className="mt-3 font-display text-[clamp(48px,7vw,104px)] font-medium leading-[0.95] tracking-[-0.03em]">
           Let&apos;s talk<span className="text-burnt">.</span>
         </h2>

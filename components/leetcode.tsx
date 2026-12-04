@@ -66,7 +66,7 @@ const LeetCode = () => {
 
   return (
     <section id="leetcode" className="mx-auto max-w-[1440px] px-5 py-20 lg:px-14">
-      <div className="label text-accent">04 / Practice</div>
+      <div className="label text-accent">05 / Practice</div>
       <h2 className="h-sec mb-10 mt-3">LeetCode</h2>
 
       <div>
