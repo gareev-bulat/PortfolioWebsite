@@ -42,7 +42,7 @@ const ScrollReveal = () => {
     targets.forEach(({ el, index }) => {
       // Only hide what is below the visible area right now.
       if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
-      el.style.transitionDelay = `${Math.min(index, 3) * 70}ms`;
+      el.style.transitionDelay = `${Math.min(index, 3) * 50}ms`;
       el.classList.add("reveal");
       observer.observe(el);
     });
