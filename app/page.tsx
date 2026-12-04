@@ -13,6 +13,7 @@ import CursorEffects from "@/components/cursor-effects";
 import ScrollProgress from "@/components/scroll-progress";
 import CommandPalette from "@/components/command-palette";
 import Snow from "@/components/snow";
+import AccentCycle from "@/components/accent-cycle";
 
 export default function Home() {
   return (
@@ -88,6 +89,7 @@ export default function Home() {
       <ScrollProgress />
       <CommandPalette />
       <Snow />
+      <AccentCycle />
     </div>
   );
 }

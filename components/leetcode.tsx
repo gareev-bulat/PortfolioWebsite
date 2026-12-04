@@ -79,7 +79,7 @@ const Ring = ({ easy, medium, hard, total }: { easy: number; medium: number; har
           transform="rotate(-90 80 80)"
         />
         <circle
-          cx="80" cy="80" r="68" fill="none" stroke="#F98128" strokeWidth="14"
+          cx="80" cy="80" r="68" fill="none" style={{ stroke: "rgb(var(--accent))" }} strokeWidth="14"
           strokeDasharray={`${medDrawn} ${C - medDrawn}`}
           strokeDashoffset={-easyLen}
           transform="rotate(-90 80 80)"

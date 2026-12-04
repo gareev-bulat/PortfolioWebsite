@@ -185,8 +185,8 @@ section[id] { scroll-margin-top: 72px; }
   will-change: transform;
   background: radial-gradient(
     circle,
-    rgba(249, 129, 40, 0.18),
-    rgba(249, 129, 40, 0.07) 40%,
+    rgb(var(--accent) / 0.18),
+    rgb(var(--accent) / 0.07) 40%,
     transparent 70%
   );
 }
@@ -194,4 +194,21 @@ section[id] { scroll-margin-top: 72px; }
 .btn.magnet {
   transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s ease,
     background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+/* --- accent colour (changed by the logo easter egg) --- */
+@property --accent {
+  syntax: "<number>+";
+  inherits: true;
+  initial-value: 249 129 40;
+}
+@property --burnt {
+  syntax: "<number>+";
+  inherits: true;
+  initial-value: 168 70 8;
+}
+:root {
+  --accent: 249 129 40;
+  --burnt: 168 70 8;
+  transition: --accent 0.6s ease, --burnt 0.6s ease;
 }

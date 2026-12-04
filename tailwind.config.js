@@ -58,8 +58,8 @@ module.exports = {
         line: "#3A4668",
         edge: "#5A6788",
         paper: "#F2F4F8",
-        accent: "#F98128",
-        burnt: "#A84608",
+        accent: "rgb(var(--accent) / <alpha-value>)",
+        burnt: "rgb(var(--burnt) / <alpha-value>)",
         mute: "#A9B3C9",
         brand: {
           300: "#2868B2",
