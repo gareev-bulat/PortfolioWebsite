@@ -12,7 +12,7 @@ const PALETTES = [
   { name: "Lemon", accent: "250 204 21", burnt: "161 98 7" },
 ];
 
-const CLICKS = 5;
+const CLICKS = 3;
 const WINDOW_MS = 3500;
 
 const AccentCycle = () => {
