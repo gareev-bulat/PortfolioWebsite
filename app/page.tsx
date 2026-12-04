@@ -10,6 +10,8 @@ import LeetCode from "@/components/leetcode";
 import Connect from "@/components/connect";
 import ScrollReveal from "@/components/scroll-reveal";
 import CursorEffects from "@/components/cursor-effects";
+import ScrollProgress from "@/components/scroll-progress";
+import CommandPalette from "@/components/command-palette";
 
 export default function Home() {
   return (
@@ -82,6 +84,8 @@ export default function Home() {
       <Connect />
       <ScrollReveal />
       <CursorEffects />
+      <ScrollProgress />
+      <CommandPalette />
     </div>
   );
 }
