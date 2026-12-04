@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import Marquee from "@/components/marquee";
+import Recognition from "@/components/recognition";
 import NowStrip from "@/components/nowstrip";
 import WorkExperience from "@/components/workexperience";
 import Portfolio from "@/components/portfolio";
@@ -70,7 +70,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Marquee />
+      <Recognition />
       <NowStrip />
       <WorkExperience />
       <Portfolio />

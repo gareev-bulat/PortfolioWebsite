@@ -48,7 +48,7 @@ const Skills = () => (
           <div className="mt-8 grid grid-cols-2 gap-6 border-t border-line pt-8">
             <div>
               <div className="font-display text-[clamp(44px,4.4vw,60px)] font-medium leading-none tracking-[-0.03em] text-accent">
-                3.63
+                3.6
               </div>
               <div className="label mt-3 text-mute">Current GPA</div>
             </div>
