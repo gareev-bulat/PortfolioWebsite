@@ -168,3 +168,30 @@ section[id] { scroll-margin-top: 72px; }
   #top > div > div:first-child > *,
   #top > div > div:last-child { animation: none; }
 }
+
+/* --- cursor effects --- */
+.cursor-glow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 560px;
+  height: 560px;
+  margin: -280px 0 0 -280px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  will-change: transform;
+  background: radial-gradient(
+    circle,
+    rgba(249, 129, 40, 0.18),
+    rgba(249, 129, 40, 0.07) 40%,
+    transparent 70%
+  );
+}
+.cursor-glow.on { opacity: 1; }
+.btn.magnet {
+  transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s ease,
+    background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
