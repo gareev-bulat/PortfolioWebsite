@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 type Command = {
   id: string;
@@ -47,6 +48,7 @@ const CommandPalette = () => {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const [isMac, setIsMac] = useState(true);
+  const [hintHost, setHintHost] = useState<Element | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
 
@@ -67,6 +69,8 @@ const CommandPalette = () => {
 
   useEffect(() => {
     setIsMac(/Mac|iPhone|iPad/.test(navigator.platform));
+    // The hint sits under the hero buttons, without touching the hero markup.
+    setHintHost(document.querySelector("#top .btn")?.parentElement ?? null);
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -113,6 +117,17 @@ const CommandPalette = () => {
 
   return (
     <>
+      {hintHost &&
+        createPortal(
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="mt-1 hidden basis-full text-left font-mono text-xs text-mute transition hover:text-accent sm:block"
+          >
+            Press <kbd className="rounded border border-edge px-1.5 py-0.5 text-[11px] text-paper">{key} K</kbd> to jump around
+          </button>,
+          hintHost
+        )}
       <button
         type="button"
         onClick={() => setOpen(true)}
