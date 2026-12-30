@@ -11,7 +11,7 @@ type LeetCodeData = {
   recent: { title: string; titleSlug: string; timestamp: string }[];
 };
 
-const Ring = ({ easy, medium, hard, total }: { easy: number; medium: number; hard: number; total: number }) => {
+const Ring = ({ easy, medium, hard, total, caption = "solved" }: { easy: number; medium: number; hard: number; total: number; caption?: string }) => {
   const C = 2 * Math.PI * 68;
   const solved = easy + medium + hard;
   const seg = (n: number) => (solved === 0 ? 0 : (n / solved) * C);
@@ -93,7 +93,7 @@ const Ring = ({ easy, medium, hard, total }: { easy: number; medium: number; har
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="font-display text-3xl font-medium text-paper">{Math.round(total * p)}</span>
-        <span className="text-xs text-mute">solved</span>
+        <span className="text-xs text-mute">{caption}</span>
       </div>
     </div>
   );
@@ -151,15 +151,14 @@ const LeetCode = () => {
         ) : (
           <div className="flex flex-col sm:flex-row items-center gap-10">
             <div className="flex flex-col items-center gap-3">
-              <Ring easy={easy} medium={medium} hard={hard} total={total} />
+              <Ring easy={easy} medium={medium} hard={hard} total={total} caption="solves" />
               <Legend easy={easy} medium={medium} hard={hard} />
             </div>
 
             <div className="flex-1 w-full">
-              <div className="label mb-3 text-mute">LeetCode + NeetCode</div>
-              <p className="text-sm text-mute">
-                {data ? `${data.total} on LeetCode · ` : ""}
-                {NEETCODE_TOTAL} on NeetCode
+              <p className="text-sm font-medium">
+                {data ? `${data.total} LeetCode · ` : ""}
+                {NEETCODE_TOTAL} NeetCode
               </p>
 
               {NEETCODE.solved150 !== null && (
@@ -181,7 +180,7 @@ const LeetCode = () => {
                 <>
                   <div className="label mb-3 mt-6 text-mute">Recently solved on LeetCode</div>
                   <ul className="flex flex-col gap-2">
-                    {data.recent.map((p) => (
+                    {data.recent.slice(0, 3).map((p) => (
                       <li key={p.titleSlug}>
                         <Link
                           href={`https://leetcode.com/problems/${p.titleSlug}/`}
