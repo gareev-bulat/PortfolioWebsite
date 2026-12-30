@@ -1,7 +1,7 @@
 const ITEMS = [
   { k: "Now", t: "GenAI Co-op at PhoenixTeam", d: "Sept 2026 – Mar 2027" },
   { k: "Building", t: "Agent system: MCP server, tracing, evals", d: "In progress" },
-  { k: "Practicing", t: "One Codeforces problem, every day", d: "Plus a note on the pattern I learned" },
+  { k: "Practicing", t: "One NeetCode problem, every day", d: "Plus a note on the pattern I learned" },
 ];
 
 const NowStrip = () => (
